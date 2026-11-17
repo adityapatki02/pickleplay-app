@@ -29,6 +29,8 @@ export type AuctionPlayer = {
   soldAt?: number | null;
   photo?: string | null;
   sports?: { sport: string; level?: string }[];
+  /** Pre-allotted before the auction (owner / retained). In the squad, but not a sale. */
+  pre?: boolean;
 };
 
 export type AuctionFeed = {
@@ -72,6 +74,7 @@ function trimAuction(raw: AuctionFeed & Record<string, unknown>): AuctionFeed {
       soldTo: p.soldTo,
       soldPrice: p.soldPrice,
       soldAt: p.soldAt ?? null,
+      ...(p.pre ? { pre: true } : {}),
     })),
   };
 }
@@ -99,6 +102,9 @@ export function formatMoney(n: number | null | undefined): string {
 }
 
 export const soldPlayers = (f: AuctionFeed) => f.players.filter((p) => p.status === "sold" && p.soldTo);
+
+/** Players actually won in the auction: sold, minus pre-allotted owners/retentions (they are in squads, not sales). */
+export const boughtPlayers = (f: AuctionFeed) => soldPlayers(f).filter((p) => !p.pre);
 
 export function teamSummary(f: AuctionFeed) {
   const sold = soldPlayers(f);

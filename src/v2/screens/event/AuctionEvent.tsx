@@ -20,6 +20,7 @@ import {
   fetchAuction,
   formatMoney,
   soldPlayers,
+  boughtPlayers,
   teamSummary,
   type AuctionFeed,
   type AuctionPlayer,
@@ -49,7 +50,7 @@ export default function AuctionEvent({ event }: { event: YoidenEvent }) {
   const feeds = state.status === 'ready' ? state.data : [];
   const feed = feeds[div] ?? null;
   const totals = useMemo(() => {
-    const sold = feeds.flatMap(soldPlayers);
+    const sold = feeds.flatMap(boughtPlayers);
     return {
       teams: feeds.reduce((n, f) => n + f.teams.length, 0),
       sold: sold.length,
@@ -172,7 +173,7 @@ function TeamsTab({ feed }: { feed: AuctionFeed }) {
 // ── Top buys ───────────────────────────────────────────────────────────
 
 function TopBuysTab({ feed }: { feed: AuctionFeed }) {
-  const top = [...soldPlayers(feed)].sort((a, b) => (b.soldPrice ?? 0) - (a.soldPrice ?? 0)).slice(0, 25);
+  const top = [...boughtPlayers(feed)].sort((a, b) => (b.soldPrice ?? 0) - (a.soldPrice ?? 0)).slice(0, 25);
   const teamOf = (p: AuctionPlayer) => feed.teams.find((t) => t.id === p.soldTo);
   return (
     <Panel title="Top buys">
@@ -327,7 +328,7 @@ function AboutTab({ feed, event }: { feed: AuctionFeed; event: YoidenEvent }) {
 // ── Side panels ────────────────────────────────────────────────────────
 
 function TopBuyCard({ feed }: { feed: AuctionFeed }) {
-  const top = [...soldPlayers(feed)].sort((a, b) => (b.soldPrice ?? 0) - (a.soldPrice ?? 0))[0];
+  const top = [...boughtPlayers(feed)].sort((a, b) => (b.soldPrice ?? 0) - (a.soldPrice ?? 0))[0];
   if (!top) return null;
   const team = feed.teams.find((t) => t.id === top.soldTo);
   return (
@@ -385,7 +386,7 @@ function BigSpender({ feed }: { feed: AuctionFeed }) {
 }
 
 function CategoryAverages({ feed }: { feed: AuctionFeed }) {
-  const sold = soldPlayers(feed);
+  const sold = boughtPlayers(feed);
   const rows = feed.categories
     .map((c) => {
       const list = sold.filter((p) => p.cat === c.slug);

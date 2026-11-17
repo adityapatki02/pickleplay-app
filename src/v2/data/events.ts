@@ -365,6 +365,23 @@ export const EVENTS: YoidenEvent[] = [
     facts: ["Carrom", "Online registration"],
   },
 
+  // MaKaBo Premier League 2026 — auction 18 Nov 2026 (16 teams × 11: 160 in the pool + 16 owners pre-allotted).
+  {
+    id: "makabo-2026-auction",
+    auctions: [{ token: "b4b9ca89ad743a7cb4a09ea71fb5a516", label: "Auction" }],
+    name: "MaKaBo Premier League 2026",
+    initials: "MPL",
+    sport: "Cricket",
+    kind: "auction",
+    city: "Mumbai",
+    start: "2026-11-18",
+    logo: "/events/makabo.png",
+    url: "https://auction.yoiden.com/makabo",
+    facts: ["16 teams", "176 players", "Icons · Masters · Game Changers"],
+    teams: 16,
+    players: 176,
+  },
+
   // ── Past auctions ──────────────────────────────────────────────────────
   // Counts checked against the live auction feeds on 20 Oct 2026.
   {
